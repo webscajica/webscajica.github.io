@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moto 0 km · Muestra de página de sorteos</title>
+<meta name="description" content="Muestra de diseño: elige tu cantidad, recibe tus números y sigue el sorteo.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Moto 0 km · Muestra de página de sorteos">
+<meta property="og:description" content="Elige tu cantidad, recibe tus números y sigue el sorteo.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&crop=bottom&w=1200&h=630&q=70">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F6;--card:#fff;--ink:#16130F;--mu:#5A5E63;--line:#D7DFE4;--or:#FF6B14;--ort:#B84300;--soft:#FFE7D8;--panel:#16130F;--pt:#fff;--pm:#B9B4AE;--pl:#38332D;--ok:#0E7A4B;color-scheme:light}
+[data-t=dark]{--bg:#12110F;--card:#1D1B18;--ink:#F6F2EC;--mu:#ABA59D;--line:#35312C;--ort:#FF9557;--soft:#3A2213;--panel:#1D1B18;--ok:#5BD39B;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:92px;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+h1,h2,.x{font-stretch:125%;font-weight:900;letter-spacing:-.02em;line-height:1;text-wrap:balance}
+.n{font-variant-numeric:tabular-nums}
+.demo{background:var(--ink);color:var(--bg);font-size:12.5px;text-align:center;padding:8px 14px}
+.w{max-width:1080px;margin:auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0}
+.logo{border:2px dashed var(--mu);border-radius:10px;padding:9px 13px;font-size:15px}
+.acts{display:flex;gap:8px}
+.pill{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;font-weight:650;font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sq{width:44px;padding:0;justify-content:center}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tick{overflow:hidden;background:var(--or);color:#16130F}
+.tick div{display:flex;width:max-content;animation:m 32s linear infinite}
+.tick span{padding:9px 22px;font-weight:800;font-size:14px;white-space:nowrap}
+@keyframes m{to{transform:translateX(-50%)}}
+main{display:grid;gap:18px;padding-top:16px}
+main>*{min-width:0}
+.hero{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#A9DDEE;color:#16130F}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero .t{position:absolute;inset:0 0 auto;padding:18px}
+.live{display:inline-flex;align-items:center;gap:7px;background:#16130F;color:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--or)}
+h1{font-size:clamp(34px,11.2vw,72px);margin-top:14px}
+.hero p{font-weight:600;font-size:16px;margin-top:8px}
+.share{position:absolute;right:14px;top:14px;background:#fff;color:#16130F;border-radius:12px;width:44px;height:44px;display:grid;place-items:center}
+.col{display:grid;gap:18px;align-content:start}
+.tk{background:var(--card);border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr auto;-webkit-mask:radial-gradient(circle 10px at 0 58%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 10px at 100% 58%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 58%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 10px at 100% 58%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.s{font-size:13.5px;color:var(--mu)}
+.tk .x{font-size:38px}
+.tk .r{text-align:right}
+.bar{grid-column:1/-1;height:12px;border-radius:9px;background:var(--line);margin:16px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);border-radius:9px}
+.cd{grid-column:1/-1;border-top:2px dashed var(--line);margin-top:18px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cd b{display:block;font-size:15.5px}
+.clk{display:flex;gap:12px}.clk div{text-align:center;font-size:11.5px;color:var(--mu)}.clk b{display:block;font-size:21px;font-weight:850;color:var(--ink);line-height:1.1}
+.buy{background:var(--panel);color:var(--pt);border-radius:22px;padding:22px 16px 18px}
+h2{font-size:25px}
+.buy .s{color:var(--pm);margin:7px 0 16px}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk button{position:relative;text-align:left;border:1.5px solid var(--pl);border-radius:14px;padding:13px 14px;min-height:76px;transition:border-color .15s,background .15s}
+.pk b{display:block;font-size:26px;font-weight:850;font-stretch:115%;line-height:1.1}
+.pk small{font-size:14px;color:var(--pm)}
+.pk button:hover{border-color:var(--or)}
+.pk [aria-pressed=true]{background:var(--or);border-color:var(--or);color:#16130F}.pk [aria-pressed=true] small{color:#16130F}
+.pk em{position:absolute;right:10px;top:-10px;background:#FFD23F;color:#16130F;font-style:normal;font-weight:750;font-size:11.5px;border-radius:6px;padding:3px 7px}
+.st{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0}
+.st>div{display:flex;border:1.5px solid var(--pl);border-radius:12px;overflow:hidden}
+.st button{width:46px;height:46px;font-size:22px}.st input{width:74px;text-align:center;background:none;border:0;font-weight:800;font-size:18px;-moz-appearance:textfield}
+input::-webkit-inner-spin-button{-webkit-appearance:none}
+.go{width:100%;min-height:54px;border-radius:14px;background:var(--or);color:#16130F;font-weight:800;font-size:17px;padding:0 16px}
+.go:hover{background:#FF8237}
+.sec{padding-top:14px}.sec>.s{margin:7px 0 14px;font-size:15px}
+.pz{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.pz article{background:var(--card);border-radius:16px;overflow:hidden}
+.pz .num{background:var(--soft);padding:16px 12px;text-align:center;font-size:27px;font-weight:900;font-stretch:112%;letter-spacing:.05em;border-bottom:2px dashed var(--bg)}
+.pz .d{padding:12px 13px 14px}.pz b{display:block;font-size:15.5px;line-height:1.25}
+.pz .won .num{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--or);color:var(--mu)}
+.ok{color:var(--ok);font-weight:700}
+.how{display:grid;gap:0;list-style:none;counter-reset:a;background:var(--card);border-radius:18px;padding:4px 18px}
+.how li{counter-increment:a;display:grid;grid-template-columns:36px 1fr;padding:15px 0;border-bottom:1px solid var(--line)}
+.how li:last-child{border:0}.how li:before{content:counter(a);font-weight:900;font-size:24px;color:var(--ort);line-height:1.1}
+.wa{display:flex;align-items:center;gap:13px;background:var(--card);border-radius:18px;padding:15px}
+.wa>span{flex:1}.wa b{display:block}
+.wi{width:46px;height:46px;border-radius:13px;background:#1FA855;color:#fff;display:grid;place-items:center;flex:none}
+.wa button{background:#0F7A3B;color:#fff;font-weight:750;border-radius:12px;min-height:44px;padding:0 17px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding:22px 0;font-size:13.5px;color:var(--mu);display:grid;gap:7px}
+.fix{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;z-index:5}
+.fix>div{flex:1;line-height:1.2}.fix b{font-size:19px;font-weight:850}.fix .go{width:auto;padding:0 24px;min-height:50px}
+dialog{margin:auto;border:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:20px;overflow:auto}
+dialog::backdrop{background:#0b0a09b3}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.steps{display:flex;gap:6px;margin-bottom:16px}.steps i{flex:1;height:5px;border-radius:5px;background:var(--line)}.steps i.on{background:var(--or)}
+label{display:block;font-weight:650;font-size:14.5px;margin-bottom:12px}
+label input:not([type=radio]){display:block;width:100%;height:48px;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 13px;font-size:16px;font-weight:450}
+.pay{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:13px;padding:14px;margin-bottom:9px}
+.pay:has(:checked){border-color:var(--or);background:var(--soft)}.pay input{accent-color:var(--or);width:19px;height:19px}
+.note{background:var(--soft);border-radius:12px;padding:11px 13px;font-size:13.5px;margin-bottom:14px}
+.link{font-weight:700;color:var(--ort);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.sum{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:7px;max-height:260px;overflow:auto;margin:12px 0}
+.nums span{background:var(--bg);border:1px dashed var(--mu);border-radius:8px;text-align:center;padding:8px 0;font-weight:750;font-size:15px}
+.nums .hit{background:var(--or);color:#16130F;border-style:solid;border-color:var(--or)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 17px;font-size:14.5px;font-weight:600;width:max-content;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
+@media(min-width:900px){.fix{display:none}body{padding-bottom:0}#toast{bottom:28px}main{grid-template-columns:1fr 1fr;gap:26px;align-items:start}.sec{grid-column:1/-1}.hero{aspect-ratio:auto;height:100%;min-height:600px}h1{font-size:72px}.pz{grid-template-columns:repeat(6,1fr)}.how{grid-template-columns:repeat(3,1fr);gap:24px}.how li{border:0}}
+@media(max-width:359px){.pill .lb{display:none}}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="demo">Muestra de diseño. Premio, números y precios son de ejemplo. No se vende nada aquí.</div>
+<div class="w"><header><div class="logo x">TU LOGO</div><div class="acts">
+<button class="pill" id="mine"><svg viewBox="0 0 24 24"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6zM14 6v12"/></svg><span class="lb">Mis números</span></button>
+<button class="pill sq" id="theme" aria-label="Cambiar entre claro y oscuro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></div></header></div>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+<div class="w"><main>
+<section class="hero"><img id="img" alt="Moto deportiva naranja, foto de referencia"><div class="t"><span class="live"><i></i>Sorteo abierto</span><h1 id="ti"></h1><p id="su"></p></div><button class="share" id="share" aria-label="Compartir"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v8h14v-8"/></svg></button></section>
+<div class="col">
+<section class="tk"><div><div class="s">Cada número vale</div><div class="x n" id="pr"></div></div><div class="r"><div class="s">Vendido</div><div class="x n" id="pc"></div></div><div class="bar"><i id="bar"></i></div>
+<div class="cd"><div><span class="s">Se juega el</span><b id="fe"></b></div><div class="clk n" id="clk"></div></div></section>
+<section class="buy" id="buy"><h2>Elige tu cantidad</h2><p class="s" id="mi"></p><div class="pk" id="pk"></div>
+<div class="st"><span>Otra cantidad</span><div><button id="me" aria-label="Quitar 10">−</button><input id="q" type="number" inputmode="numeric" aria-label="Cantidad de números"><button id="ma" aria-label="Agregar 10">+</button></div></div>
+<button class="go" data-buy></button></section></div>
+<section class="sec"><h2>Números premiados</h2><p class="s">Si te sale uno de estos al comprar, ganas de una vez y sigues jugando por la moto.</p><div class="pz" id="pz"></div></section>
+<section class="sec"><h2>Cómo participar</h2><p class="s">Tarda menos de dos minutos.</p><ol class="how"><li><div><b>Elige cuántos números quieres</b><div class="s">Entre más números, más oportunidades.</div></div></li><li><div><b>Deja tus datos y paga</b><div class="s">Con Nequi, PSE o tarjeta.</div></div></li><li><div><b>Recibe tus números</b><div class="s">Los ves al instante y los consultas cuando quieras con tu documento.</div></div></li></ol></section>
+<section class="sec"><div class="wa"><div class="wi"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c0 3 2.500 5.500 5.500 5.500"/></svg></div><span><b>Canal de WhatsApp</b><span class="s">Avisos, sorteo en vivo y ganadores</span></span><button data-soon="Aquí se abre tu canal de WhatsApp">Entrar</button></div></section>
+</main>
+<footer><b class="x" style="color:var(--ink);font-size:16px">TU MARCA</b><span>WhatsApp: tu número · Instagram: tu cuenta</span><span id="le"></span><span>Solo para mayores de 18 años. Juega con responsabilidad.</span><span>Foto de referencia: Unsplash.</span></footer></div>
+<div class="fix"><div><span class="s n" id="fq"></span><br><b class="n" id="ft"></b></div><button class="go" data-buy>Participar</button></div>
+<dialog id="dl" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button class="pill sq" id="cl" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="db"></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+// ===== DATOS DEL SORTEO: cambiar aquí =====
+const C={titulo:"Moto 0 km",sub:"Matrícula y SOAT incluidos",foto:"https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=max&w=1100&q=75",
+ precio:500,total:100000,vendidos:38420,min:20,max:1000,paquetes:[20,40,60,100,200,400],popular:60,loteria:"lotería autorizada",
+ fecha:null, // "2027-02-13T22:30:00-05:00"; null = fecha de ejemplo, a unas 3 semanas
+ premiados:[["04817","Casco certificado","Laura G. (ejemplo)"],["15260","Chaqueta de protección"],["38094","Guantes y rodilleras"],["52773","Celular nuevo"],["69341","Intercomunicador"],["90526","Maleta para moto"]]};
+const $=i=>document.getElementById(i),f=n=>"$"+n.toLocaleString("es-CO"),nn=n=>n.toLocaleString("es-CO");
+let q=C.popular,compras=[],datos={};
+let D=C.fecha?new Date(C.fecha):(()=>{let d=new Date();d.setDate(d.getDate()+21+(4-d.getDay()+7)%7);d.setHours(22,30,0,0);return d})();
+$("ti").textContent=C.titulo;$("su").textContent=C.sub;$("img").src=C.foto;$("pr").textContent=f(C.precio);
+const pc=C.vendidos/C.total*100;$("pc").textContent=pc.toLocaleString("es-CO",{maximumFractionDigits:1})+"%";$("bar").style.width=pc+"%";
+$("fe").textContent=D.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});
+$("le").textContent="Juega con: la lotería que elijas. Autorización N.º: aquí va la de tu sorteo.";
+$("mi").textContent=`Mínimo ${C.min} números. Te los asignamos al azar.`;
+$("tick").innerHTML=`<span>${C.titulo} desde ${f(C.precio*C.min)}</span><span>${C.premiados.length} números con premio inmediato</span><span>Juega con ${C.loteria}</span>`.repeat(6);
+$("pk").innerHTML=C.paquetes.map(p=>`<button data-p="${p}" class="n">${p==C.popular?"<em>Más elegido</em>":""}<b>${p}</b><small>${f(p*C.precio)}</small></button>`).join("");
+$("pz").innerHTML=C.premiados.map(([n,p,g])=>`<article class="${g?"won":""}"><div class="num n">${n}</div><div class="d"><b>${p}</b><span class="s ${g?"ok":""}">${g?"Ganó "+g:"Disponible"}</span></div></article>`).join("");
+function reloj(){let s=Math.max(0,(D-Date.now())/1e3|0);$("clk").innerHTML=[[s/86400|0,"días"],[(s/3600|0)%24,"horas"],[(s/60|0)%60,"min"],[s%60,"seg"]].map(([a,b])=>`<div><b>${String(a).padStart(2,"0")}</b>${b}</div>`).join("")}reloj();setInterval(reloj,1e3);
+function pinta(){if(document.activeElement!==$("q"))$("q").value=q;document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p==q));document.querySelector(".buy [data-buy]").textContent=`Participar por ${f(q*C.precio)}`;$("fq").textContent=`${nn(q)} números`;$("ft").textContent=f(q*C.precio)}
+const lim=v=>Math.min(C.max,Math.max(C.min,Math.round(v)||C.min)),pon=v=>{q=lim(v);pinta()};pinta();
+$("pk").onclick=e=>{let b=e.target.closest("[data-p]");b&&pon(+b.dataset.p)};$("me").onclick=()=>pon(q-10);$("ma").onclick=()=>pon(q+10);
+$("q").oninput=()=>pon(+$("q").value);$("q").onblur=()=>{$("q").value=q};
+let tt;function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2600)}
+document.querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>toast(b.dataset.soon));
+$("theme").onclick=()=>{let r=document.documentElement;r.dataset.t=r.dataset.t=="dark"?"":"dark"};
+$("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);toast("Enlace copiado")}}catch(e){if(e.name!="AbortError")toast("Copia el enlace desde la barra del navegador")}};
+const dl=$("dl"),db=$("db");$("cl").onclick=()=>dl.close();dl.onclick=e=>{if(e.target==dl)dl.close()};
+const pasos=n=>`<div class="steps" aria-label="Paso ${n} de 3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
+const abre=t=>{$("dt").textContent=t;if(!dl.open)dl.showModal();dl.scrollTop=0};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt()+";");
+function paso1(){abre("Tus datos");db.innerHTML=pasos(1)+`<p class="note">Es una muestra: usa datos inventados. Nada se guarda ni se envía.</p><form><label>Documento<input name="doc" inputmode="numeric" pattern="[0-9]{5,12}" title="Solo números, entre 5 y 12" required autocomplete="off"></label><label>Nombre completo<input name="nom" required autocomplete="off"></label><label>Celular<input name="cel" type="tel" pattern="[0-9]{10}" title="10 números" required autocomplete="off"></label><button type="button" class="link">Llenar con datos de ejemplo</button><div class="sum n"><span>${nn(q)} números</span><span>${f(q*C.precio)}</span></div><button class="go">Continuar al pago</button></form>`;
+ let F=db.querySelector("form");for(let k in datos)F[k].value=datos[k];
+ db.querySelector(".link").onclick=()=>{F.doc.value="1000000000";F.nom.value="Persona Ejemplo";F.cel.value="3000000000"};
+ F.onsubmit=e=>{e.preventDefault();datos={doc:F.doc.value,nom:F.nom.value,cel:F.cel.value};paso2()}}
+function paso2(){abre("Pago");db.innerHTML=pasos(2)+`<p class="note">Pago simulado: no se cobra nada.</p><form>${["Nequi","PSE","Tarjeta de crédito o débito"].map((m,i)=>`<label class="pay"><input type="radio" name="m" ${i?"":"checked"}>${m}</label>`).join("")}<div class="sum n"><span>Total</span><span>${f(q*C.precio)}</span></div><button class="go">Simular pago</button><button type="button" class="link">Volver a mis datos</button></form>`;
+ db.querySelector(".link").onclick=paso1;
+ db.querySelector("form").onsubmit=e=>{e.preventDefault();let ya=new Set(compras.flatMap(c=>c.n)),s=new Set(),no=new Set(C.premiados.filter(p=>p[2]).map(p=>p[0]));while(s.size<q){let x=String(Math.random()*C.total|0).padStart(5,"0");if(!ya.has(x)&&!no.has(x))s.add(x)}let c={...datos,n:[...s].sort()};compras.push(c);paso3(c)}}
+const lista=n=>`<div class="nums n" tabindex="0" aria-label="Números asignados">${n.map(x=>`<span class="${C.premiados.some(p=>p[0]==x)?"hit":""}">${x}</span>`).join("")}</div>`;
+function gana(n){let g=C.premiados.filter(p=>n.includes(p[0]));return g.length?`<p class="note"><b>Número premiado:</b> ${g.map(p=>p[0]+", "+p[1]).join("; ")}</p>`:""}
+function paso3(c){abre("Ya estás participando");db.innerHTML=pasos(3)+`<p>${esc(c.nom)}, estos son tus ${nn(c.n.length)} números de ejemplo.</p>${gana(c.n)}${lista(c.n)}<button class="go">Listo</button>`;db.querySelector(".go").onclick=()=>dl.close()}
+document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=paso1);
+$("mine").onclick=()=>{abre("Mis números");db.innerHTML=`<form><label>Documento con el que compraste<input name="d" inputmode="numeric" required autocomplete="off" value="${esc(datos.doc||"")}"></label><button class="go">Buscar</button></form><div id="rs" role="status" style="margin-top:14px"></div>`;db.querySelector("form").onsubmit=e=>{e.preventDefault();let n=compras.filter(c=>c.doc==e.target.d.value).flatMap(c=>c.n).sort();$("rs").innerHTML=n.length?`<b>${nn(n.length)} números para ${C.titulo}</b>${gana(n)}${lista(n)}`:"No hay compras con ese documento. En esta muestra, haz primero una compra de prueba."}};
+</script></body></html>
